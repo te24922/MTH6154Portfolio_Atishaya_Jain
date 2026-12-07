@@ -1,6 +1,6 @@
 # Financial Mathematics I: my study portfolio
 
-*Your name*, Queen Mary University of London, 2026–27.
+Atishaya Jain, Queen Mary University of London, 2026–27.
 
 My notes, worked examples, solved exercises and Excel models for the
 module MTH6154 Financial Mathematics I.
@@ -13,10 +13,7 @@ module MTH6154 Financial Mathematics I.
 | 4 | Bonds | | |
 | 5 | Stochastic interest rates | | |
 | 6 | Equities and derivatives | | |
-| 8 | The arbitrage theorem | | |
-| 9 | One-period binomial model | | |
-| 10 | Multi-period binomial model | | |
-| 11 | Black–Scholes | | |
+
 
 ## AI use
 
