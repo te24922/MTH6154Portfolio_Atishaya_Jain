@@ -44,6 +44,8 @@ An **American** call can be exercised at any time up to $T$, but with no dividen
 
 $$C(K,T) - P(K,T) = S_0 - D(T)K$$
 
+Differentiating parity with respect to $S$ also shows that $\Delta_C - \Delta_P = 1$: calls gain value when the share price rises ($\Delta_C > 0$) and puts lose value ($\Delta_P < 0$).
+
 
 
 ## My example
@@ -59,69 +61,75 @@ $$C(K,T) - P(K,T) = S_0 - D(T)K$$
 
 The last pseudo-industrial real world example in this guide: 
 
-A company must buy 2,000 shares of a supplier in one year's time. The share price today is £50 and the one-year interest rate is 4%, so $D(1) = \frac{1}{1.04}$. **Should the company fix the price with a forward, protect itself with call options, or do nothing?**
+A company must buy 2,000 shares of a supplier in one year's time. The share price today is £50 and the one-year interest rate is 4%, so $D(1) = \frac{1}{1.04}$.
+
+**Should the company fix the price with a forward, protect itself with call options, or do nothing?**
 
 
 
-__*Present value and discount factors*__
-**Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
+__*Forward contracts*__
 
-The present value of the £1,000 resale depends on how the 5% is quoted:
-- Annual: $1000(1.05)^{-3}$ = £863.84
-- Continuous: $1000e^{-0.15}$ = £860.71
-- Monthly: $1000\left(1 + \frac{0.05}{12}\right)^{-36}$ = £860.98
+**Values:** $N = 2000$, $K = 52$, $T = 1$
 
-Each way, £1,000 in 3 years is only worth about £860 today. From here on I use monthly compounding.
+Suppose the company agrees a forward to buy at £52 per share. Its payoff at expiry is $2000(S_T - 52)$:
+- If $S_T = 58$: $2000(58 - 52)$ = £12,000
+- If $S_T = 44$: $2000(44 - 52)$ = −£16,000
 
-__*NPV, perpetuities and geometric sums*__
-**Values:** $C = 150$ for months $1$ to $36$, $\beta = \frac{1}{1 + 0.05/12}$, resale = 1000 at month 36, price = 5000
+In both cases the company ends up paying exactly £52 per share overall. The forward removes the uncertainty, but it also removes any benefit if the price falls.
 
-Using the geometric sum, the 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
-Adding the resale gives $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83.
-So $\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive, so the machine is worth buying.
+__*The fair forward price*__
+**Values:** $S_0 = 50$, $D(1) = \frac{1}{1.04}$, $N = 2000$
 
-Say the seller instead offered £200 a year forever. At 5%, that's worth $\frac{200}{0.05}$ = £4,000, which is less than the £5,000 asking price.
+$$F_1 = \frac{S_0}{D(1)} = 50 \times 1.04 = 52$$
 
-__*Balancing assets and liabilities and market risk*__
+The fair forward price is £52, which is why it was used above. The bank hedges by borrowing $2000 \times 50$ = £100,000 today and buying the shares. At $T = 1$ it owes £104,000 and receives $2000 \times 52$ = £104,000 from the company, so it carries no risk. If the bank charged £52.30 instead, it would lock in a profit of $2000 \times 0.30$ = £600.
+
+__*Options*__
+**Values:** $K = 52$, call premium $C = 4.20$ per share, $N = 2000$
+
+Instead, the company could buy 2,000 calls with strike £52. They cost $2000 \times 4.20$ = £8,400 today, which is worth $8400 \times 1.04$ = £8,736 at expiry.
+- If $S_T = 58$: payoff $2000(58 - 52)^+$ = £12,000, so the net gain is £3,264
+- If $S_T = 44$: payoff $2000(44 - 52)^+$ = £0, so the net loss is £8,736
+
+__*Call-put parity and American Calls*__
 **Values:** $\text{NPV}_+$ = 5865.83, rates move to $r = 0.04$ or $r = 0.06$
 
-A balanced price would be £5,865.83, because then $\text{NPV}_+ = \text{NPV}_-$ and $\text{NPV} = 0$.
-Say I paid exactly that, and then rates moved:
-- Rates rise to 6%: NPV = −£99.53, so I lose
-- Rates fall to 4%: NPV = +£101.88, so I gain
+**Values:** $C = 4.20$, $S_0 = 50$, $K = 52$, $D(1) = \frac{1}{1.04}$
 
-My income is fixed, so when rates rise it's worth less in today's money. The deal was balanced, but it still carries market risk.
+$$P(52,1) = C(52,1) - S_0 + D(1)K = 4.20 - 50 + \frac{52}{1.04} = 4.20$$
 
-__*IRR*__
+The put costs £4.20, the same as the call. This is because the strike equals the forward price, so $S_0 - D(1)K = 0$. Call minus put is then a fair forward, which is worth nothing.
 
-**Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
+Now suppose the calls were American, and after six months the share price is £56. Exercising early would give $56 - 52$ = £4 per share. However, by parity each call is worth at least
 
-Solve $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ for the monthly rate.
-This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year as an effective rate.
+$$S_t - D(0.5)K = 56 - \frac{52}{1.04^{0.5}} = 5.01$$
 
-There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
+so the call is worth at least £5.01 if kept, which is more than the £4 from exercising. Early exercise is therefore not optimal.
 
-**Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
+**Conclusion:** if the company wants certainty, the forward at £52 fixes its cost completely at no upfront charge. If it wants protection against a price rise while keeping the benefit of a fall, the calls do this for a premium of £8,400. Doing nothing leaves it fully exposed to the share price.
 
 ### Exercise 1.4 (from Exercise Sheet 2)
-*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
-    (b) today, 
-    (c) in 10 years.
-*
-**Values:** $C = 2500$, $r = 0.04$
+**Question:Write down call–put parity when interest is continuously compounded.* 
 
-(a) $\frac{C}{r} = \frac{2500}{0.04}$ = £62,500
+**Values:** $D(T) = e^{-rT}$
 
-(b) This is the same as (a) plus one extra payment today, which doesn't need discounting: £62,500 + £2,500 = £65,000
+Call–put parity says $C - P = S_0 - D(T)K$, where $C$ and $P$ are the prices of a European call and put with strike $K$ and maturity $T$. With continuous compounding, $D(T) = e^{-rT}$, so
 
-(c) From year 9, this looks just like part (a), so it's worth £62,500 at year 9. Discounting that back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
-
-The later the payments start, the less the perpetuity is worth today.
+$$C - P = S_0 - Ke^{-rT}$$
 
 ### Exercise 1.5 (from Exercise Sheet 2)
-*Question:* What is the present value of a perpetuity if interest rates are zero or negative?
+*Question: A stock trades at £12. European calls and puts with $K = 30$ and $T = 10$ cost £12.50 and £14.50. Assuming continuous compounding, use call–put parity to find the interest rate.*
 
-$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
+**Values:** $S_0 = 12$, $K = 30$, $T = 10$, $C = 12.5$, $P = 14.5$, $D(10) = e^{-10r}$
+
+Rearranging parity as $P + S_0 = C + Ke^{-10r}$:
+
+$$14.5 + 12 = 12.5 + 30e^{-10r} \quad\Rightarrow\quad 30e^{-10r} = 14 \quad\Rightarrow\quad e^{-10r} = 0.467$$
+
+Taking logs:
+
+$$-10r = \ln(0.467) = -0.7614 \quad\Rightarrow\quad r = 7.62\%$$
+
 
 ## Spreadsheet
 
