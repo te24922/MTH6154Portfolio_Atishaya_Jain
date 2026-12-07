@@ -40,7 +40,7 @@ Convexity is the same weighted average, but of $t^2$ instead of $t$, so it measu
 
 $$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ = \text{NPV}_-, \quad \tau_+ = \tau_-, \quad c_+ \ge c_-$$
 
-
+This is for continuous rates. With an annual rate the convexity picks up an extra factor, $c = \frac{\sum t_i(t_i+1)C_i(1+r)^{-t_i}}{\sum C_i(1+r)^{-t_i}} \times (1+r)^{-2}$, but the Redington check works the same way.
 
 
 ## My example
@@ -96,25 +96,36 @@ It gains a little whichever way rates move. If the company could only buy 5-year
 **Overall**, the company should hold £18,753.11 in cash and buy a 10-year zero-coupon bond paying £52,721.24. Simply holding £50,730.16 in cash would leave it more than £3,000 short if rates fell by 1%.
 
 
-### Exercise 1.4 (from Exercise Sheet 2)
-*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
-    (b) today, 
-    (c) in 10 years.
-*
-**Values:** $C = 2500$, $r = 0.04$
+### Exercise 1.2 (from Exercise Sheet 3)
+*Question:  At 4% continuous, find the PV, duration, effective duration and convexity of 
+(a) £1,000 at year 2 and £500 at year 3
+(b) a liability of £1,500 at years 3 and 4.*
 
-(a) $\frac{C}{r} = \frac{2500}{0.04}$ = £62,500
+**Values:** $r = 0.04$ (continuous), so the effective duration equals the duration
 
-(b) This is the same as (a) plus one extra payment today, which doesn't need discounting: £62,500 + £2,500 = £65,000
+**(a)** PVs: $1000e^{-0.08}$ = £923.12 and $500e^{-0.12}$ = £443.46, so PV = £1,366.58
+- Duration and effective duration: $\tau = \nu = \frac{2(923.12) + 3(443.46)}{1366.58} = 2.32$ years
+- Convexity: $c = \frac{2^2(923.12) + 3^2(443.46)}{1366.58} = 5.62$
 
-(c) From year 9, this looks just like part (a), so it's worth £62,500 at year 9. Discounting that back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
+**(b)** PVs: $1500e^{-0.12}$ = £1,330.38 and $1500e^{-0.16}$ = £1,278.22, so PV = £2,608.60
+- Duration and effective duration: $\tau = \nu = \frac{3(1330.38) + 4(1278.22)}{2608.60} = 3.49$ years
+- Convexity: $c = \frac{3^2(1330.38) + 4^2(1278.22)}{2608.60} = 12.43$
 
-The later the payments start, the less the perpetuity is worth today.
+The durations are just under 2.5 and 3.5 years, the midpoints of the payment times, because the earlier payments are discounted less and so get more weight.
 
-### Exercise 1.5 (from Exercise Sheet 2)
-*Question:* What is the present value of a perpetuity if interest rates are zero or negative?
 
-$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
+### Exercise 1.5 (from Exercise Sheet 3)
+*Question:  Assets pay £2m at year 1 and £14m at year 2, liabilities are £9m at years 3 and 4, and the rate is 7.54%. (a) Check that the PVs are equal
+(b) compare the durations
+(c) find the profit or loss if the rate rises to 8%.*
+
+**Values:** $\beta = \frac{1}{1.0754} = 0.930$, then $\beta = \frac{1}{1.08} = 0.926$ (in £m)
+
+(a) Assets: $2\beta + 14\beta^2$ = 14.0, and liabilities: $9\beta^3 + 9\beta^4$ = 14.0. So they're equal to 3 s.f. 
+
+(b) The assets pay out within 2 years, so their duration is at most 2. The liabilities come at 3–4 years, so their duration is at least 3. The durations don't match, so it isn't first-order immunised. When rates rise, the liabilities lose more value than the assets, so the company gains. When rates fall, it loses.
+
+(c) At 8%: assets = £13.855m and liabilities = £13.760m, so the profit is £0.0948m = £94,800.
 
 ## Spreadsheet
 
