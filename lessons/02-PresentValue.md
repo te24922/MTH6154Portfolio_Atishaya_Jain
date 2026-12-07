@@ -6,15 +6,13 @@
 
 *This week covers four concepts when talking about present Value*
 
-**Returns and annualised rates**
+**Present Value and discount factors**
 
-**Simple vs compound interest**
+**NPV, perpetuities and geometric sums**
 
-**Effective rate (APR) and continuous compounding**
+**Balancing assets and liabilities and market risk**
 
-**The yield curve**
-
-**Inflation and the real rate**
+**IRR**
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
