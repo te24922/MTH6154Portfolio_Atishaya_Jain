@@ -55,47 +55,46 @@ $$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ =
 
  Here's another fake scenario because I'm grand: 
 
-A company has to pay £20,000 in 3 years and £50,000 in 8 years. The rate is 5%, compounded continuously. **How should it invest today so that it can always cover these payments, even if rates move?**
+ A company has to pay £20,000 in 3 years and £50,000 in 8 years. The rate is 5%, compounded continuously. **How should it invest today so that it can always cover these payments, even if rates move?**
 
-__*Immunisation and market risk*__
-**Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
+*Immunisation and market risk*
+**Values:** liabilities of 20000 at $t = 3$ and 50000 at $t = 8$, $r_0 = 0.05$
 
-The present value of the £1,000 resale depends on how the 5% is quoted:
-- Annual: $1000(1.05)^{-3}$ = £863.84
-- Continuous: $1000e^{-0.15}$ = £860.71
-- Monthly: $1000\left(1 + \frac{0.05}{12}\right)^{-36}$ = £860.98
+$\text{NPV}_- = 20000e^{-0.15} + 50000e^{-0.4}$ = £17,214.16 + £33,516.00 = £50,730.16
 
-Each way, £1,000 in 3 years is only worth about £860 today. From here on I use monthly compounding.
+If the company just keeps £50,730.16 in cash, it's balanced at 5% (zero order). But:
+- if rates fall to 4%, the liabilities are worth £54,045.86, so it's £3,315.70 short
+- if rates rise to 6%, it's £3,085.59 ahead
 
-__*NPV, perpetuities and geometric sums*__
-**Values:** $C = 150$ for months $1$ to $36$, $\beta = \frac{1}{1 + 0.05/12}$, resale = 1000 at month 36, price = 5000
+Zero order alone leaves it exposed to market risk.
 
-Using the geometric sum, the 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
-Adding the resale gives $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83.
-So $\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive, so the machine is worth buying.
+*Delta, Gamma and Redington*
+**Values:** assets = cash $Q$ plus a 10-year zero-coupon bond paying $P$
 
-Say the seller instead offered £200 a year forever. At 5%, that's worth $\frac{200}{0.05}$ = £4,000, which is less than the £5,000 asking price.
+I want the NPV to be zero, the slope ($\Delta$) to be zero and the curvature ($\Gamma$) to be positive. Matching PVs gives the first condition, matching durations makes $\Delta = 0$, and checking convexity covers $\Gamma \ge 0$.
 
-__*Balancing assets and liabilities and market risk*__
-**Values:** $\{NPV}_+$ = 5865.83, rates move to $r = 0.04$ or $r = 0.06$
+ *Duration*
+**Values:** $\text{NPV}_- = 50730.16$, bond duration = 10, cash duration = 0
 
-A balanced price would be £5,865.83, because then $\text{NPV}_+ = \text{NPV}_-$ and $\text{NPV} = 0$.
-Say I paid exactly that, and then rates moved:
-- Rates rise to 6%: NPV = −£99.53, so I lose
-- Rates fall to 4%: NPV = +£101.88, so I gain
+$\tau_- = \frac{3 \times 17214.16 + 8 \times 33516.00}{50730.16} = 6.30$ years
 
-My income is fixed, so when rates rise it's worth less in today's money. The deal was balanced, but it still carries market risk.
+The bond's PV has to carry all the duration, since cash has none: $10 \times \text{PV}_{\text{bond}} = 6.30 \times 50730.16$, so the bond's PV is £31,977.05.
+That means $P = 31977.05e^{0.5}$ = £52,721.24, and $Q = 50730.16 - 31977.05$ = £18,753.11.
 
-__*IRR*__
+*Convexity and immunising in practice*
+**Values:** $c_-$ from the liabilities, $c_+$ from the bond (cash adds nothing)
 
-**Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
+$c_- = \frac{3^2 \times 17214.16 + 8^2 \times 33516.00}{50730.16} = 45.34$
+$c_+ = \frac{10^2 \times 31977.05}{50730.16} = 63.03$
 
-Solve $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ for the monthly rate.
-This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year as an effective rate.
+Since $c_+ \ge c_-$, the company is Redington immunised. Checking with the surplus $\text{NPV}_+ - \text{NPV}_-$:
+- at 4%: +£47.36
+- at 6%: +£42.57
 
-There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
+It gains a little whichever way rates move. If the company could only buy 5-year bonds, this wouldn't work: any mix of cash and 5-year bonds has a duration of at most 5, which is short of the 6.30 needed.
 
-**Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
+**Overall**, the company should hold £18,753.11 in cash and buy a 10-year zero-coupon bond paying £52,721.24. Simply holding £50,730.16 in cash would leave it more than £3,000 short if rates fell by 1%.
+
 
 ### Exercise 1.4 (from Exercise Sheet 2)
 *Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
