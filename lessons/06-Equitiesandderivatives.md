@@ -1,4 +1,4 @@
-# 2. Equities and Derivatives
+# 6. Equities and Derivatives
 
 [Back to contents](../README.md)
 
@@ -18,43 +18,50 @@ ________________________________________________________________________________
 
 __*Section 1: Forward Contracts*__
 
-The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
+A **forward** is an agreement made today to buy or sell $N$ shares (or anything else) at a fixed price $K$ at a future time $T$. Both sides **must** go through with it. People use forwards to fix a price now and remove the risk of it moving. An airline, for example, can fix what it will pay for fuel next year. Forwards are agreed privately (over the counter), so they can be tailored. Futures are the standardised, exchange-traded version.
 
-$$D(t) = (1+r)^{-t} \text{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
+At expiry, the buyer gains if the share price ends up above $K$ and loses if it ends up below. The seller's payoff is the exact opposite.
+
+$$\text{buyer: } N(S_T - K), \qquad \text{seller: } N(K - S_T)$$
+
 
 __*Section 2: The fair forward price*__
 
-NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
+The fair forward price is set by no-arbitrage, and you don't need any model of how the share moves. A bank that agrees to sell $N$ shares at time $T$ can **borrow** $NS_0$ today, **buy** the shares straight away, and **deliver** them at $T$. At that point it owes $NS_0/D(T)$. So if it charges exactly that, it carries no risk at all. Any other price would give someone a risk-free profit.
 
-$$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
+$$F_T = \frac{S_0}{D(T)}$$
 
 __*Section 3: Options*__
 
-Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
+A **call** is the right, but not the obligation, to **buy** at the strike $K$ at time $T$. A **put** is the right to **sell** at $K$. You only exercise when it pays: a call when $S_T > K$ and a put when $S_T < K$. Because an option can never lose you money at expiry, it costs a **premium** upfront, a bit like insurance. A forward can go either way, so it costs nothing to enter. Payoffs are written with the hockey-stick function $(x)^+ = \max(x, 0)$.
 
+$$\text{call: } (S_T - K)^+, \qquad \text{put: } (K - S_T)^+$$
 __*Section 4: Call-put parity and American Calls*__
 
-The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
+Since $(S - K)^+ - (K - S)^+ = S - K$, holding a call and selling a put gives exactly the same payoff as a forward at price $K$. That's a fair forward (worth 0) plus $F_T - K$ in cash at $T$. Same payoff means same price today, so call–put parity must hold. It doesn't depend on any model.
 
-$$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
+An **American** call can be exercised at any time up to $T$, but with no dividends and positive rates it's **never worth exercising early**. Parity gives $C \ge S - D(T)K$, which is more than the $S - K$ you'd get by exercising now. So you're always better off keeping the call (or selling it).
+
+$$C(K,T) - P(K,T) = S_0 - D(T)K$$
 
 
 
 ## My example
  What the letters mean
-- $C_i$: the cash flow at time $t_i$ (positive if I receive it, negative if I pay it)
-- $t$: time, in years; $k$: time, in months
-- $r$: the interest rate per year
-- $D(t)$: the discount factor, i.e. the value today of £1 paid at time $t$
-- $\beta$: the one-period discount factor, here $\beta = \frac{1}{1 + r/12}$ for one month
-- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the money coming in (assets) and going out (liabilities)
-- IRR: the rate that makes the NPV equal to zero
+- $S_0$: the share price today; $S_T$: the share price at expiry
+- $K$: the agreed price (forward) or strike price (option)
+- $T$: the expiry time, in years
+- $N$: the number of shares
+- $D(T)$: the discount factor to time $T$
+- $F_T$: the fair forward price
+- $C(K,T)$, $P(K,T)$: the prices of a call and a put with strike $K$ and expiry $T$
+- $(x)^+$: $\max(x, 0)$
 
-Fake scenario 1: 
+The last pseudo-industrial real world example in this guide: 
 
-I'm offered a vending machine for £5,000. It pays me £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
+A company must buy 2,000 shares of a supplier in one year's time. The share price today is £50 and the one-year interest rate is 4%, so $D(1) = \frac{1}{1.04}$. **Should the company fix the price with a forward, protect itself with call options, or do nothing?**
 
-**Should I buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
+
 
 __*Present value and discount factors*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
