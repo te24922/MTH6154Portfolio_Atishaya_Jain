@@ -45,13 +45,13 @@ $$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ =
 
 ## My example
  What the letters mean
-- $C_i$: the cash flow at time $t_i$ (positive if I receive it, negative if I pay it)
-- $t$: time, in years; $k$: time, in months
-- $r$: the interest rate per year
-- $D(t)$: the discount factor, i.e. the value today of £1 paid at time $t$
-- $\beta$: the one-period discount factor, here $\beta = \frac{1}{1 + r/12}$ for one month
-- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the money coming in (assets) and going out (liabilities)
-- IRR: the rate that makes the NPV equal to zero
+- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the assets and of the liabilities
+- $r_0$: today's interest rate (continuously compounded)
+- $\Delta$, $\Gamma$: the first and second derivatives of the NPV at $r_0$
+- $\tau_+$, $\tau_-$: the durations of the assets and of the liabilities
+- $c_+$, $c_-$: the convexities of the assets and of the liabilities
+- $Q$: the amount held in cash today
+- $P$: the face value of the zero-coupon bond (what it pays at maturity)
 
 Fake scenario 1: 
 
