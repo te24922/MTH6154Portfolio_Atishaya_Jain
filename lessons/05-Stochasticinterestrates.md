@@ -106,14 +106,34 @@ That leaves **£4,975.96 for free**, which is an arbitrage. So the fair rate **m
 
 __*Random interest rates*__
 
-**Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
+**Values:** $P = 1000000$, $\Delta T = 1$, target $K = 1050024.04$ (the FRA amount)
 
-Solve $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ for the monthly rate.
-This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year as an effective rate.
+If the company does not hedge, the rate it receives in year 2 is unknown today and is modelled as a random variable.
 
-There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
+**Discrete case:** $R$ takes the value 4% or 6%, each with probability ½.
+- Outcomes: $1000000e^{0.04}$ = £1,040,810.77 or $1000000e^{0.06}$ = £1,061,836.55
+- Expected value: £1,051,323.66
 
-**Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
+**Normal case:** $R \sim N(0.048, 0.01^2)$, so the cash at maturity is $1000000e^{0.048 + 0.01Z}$.
+- Expected value: $1000000e^{0.048 + 0.01^2/2}$ = £1,049,223.12, which is slightly below the FRA amount
+- Probability of exceeding the FRA amount: $\mathbb P\left(Z > \frac{\ln(1.050024) - 0.048}{0.01}\right) = \mathbb P(Z > 0.081) = 46.8\%$
+
+Under the normal model, leaving the deposit unhedged gives a lower expected value than the FRA and exceeds the FRA amount in fewer than half of outcomes.
+
+__*Lognormal and the convexity adjustment*__
+
+**Values:** $P = 1000000$, $n = 4$, $`R_1 = 0.04`$ (known), $`R_2, R_3, R_4`$ i.i.d. $N(0.048, 0.01^2)$
+
+Suppose instead that the company rolls the £1m over for 4 years. Since the rates are independent and normal, their sum is also normal, $`R_2 + R_3 + R_4 \sim N(3 \times 0.048,\ 3 \times 0.01^2)`$, and so the growth factor is lognormal.
+
+$$\mathbb E(P_4) = 1000000\,e^{0.04}\,e^{3(0.048) + 3(0.01)^2/2}$$
+
+This gives £1,202,196.14. Without the $\sigma^2/2$ terms, the result would be $1000000e^{0.04 + 3(0.048)}$ = £1,202,015.82.
+
+The convexity adjustment therefore adds £180.32 to the expected value. It is small here because $\sigma$ is small, but it is always positive: since $e^x$ is convex, uncertainty in the rate raises the expected value of the deposit.
+
+**Conclusion:** the company should take the FRA. It guarantees £1,050,024.04 with no rate risk, whereas the unhedged deposit has a lower expected value under the normal model and less than a 50% chance of doing better. The FRA transfers the rate risk to the bank.
+
 
 ### Exercise 1.4 (from Exercise Sheet 2)
 *Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
