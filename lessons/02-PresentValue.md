@@ -41,72 +41,60 @@ $$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
 
 
 ## My example
-What the letters mean
-- $P_0$: the amount I put in at the start (the principal)
-- $P_1$: the amount I get back at the end of the investment
-- $P_t$: how much money I have at time $t$
-- $T$: how long the investment lasts, in years
-- $t$: time, in years
-- $R$: the percentage return, i.e. how much I gained as a fraction of what I put in
-- $r$: the nominal interest rate per year (the advertised rate)
-- $n$: how many times a year interest is added (e.g. $n = 12$ for monthly)
-- $r_{\text{eff}}$: the effective rate, i.e. what I actually earn over a year once compounding is counted
-- $e$: the number $e \approx 2.718$, which comes up with continuous compounding
-- $r(t)$: the interest rate at time $t$, for when the rate changes over time
-- $\bar r(t)$: the average rate from now up to time $t$ (this is the yield curve)
-- $s$: just the variable I'm integrating over inside $\bar r(t)$, standing for each moment between $0$ and $t$
-- $i$: the inflation rate per year
-- $r_{\text{real}}$: the real interest rate, i.e. how much my buying power actually grows
+ What the letters mean
+- $C_i$: the cash flow at time $t_i$ (positive if I receive it, negative if I pay it)
+- $t$: time, in years; $k$: time, in months
+- $r$: the interest rate per year
+- $D(t)$: the discount factor, i.e. the value today of £1 paid at time $t$
+- $\beta$: the one-period discount factor, here $\beta = \frac{1}{1 + r/12}$ for one month
+- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the money coming in (assets) and going out (liabilities)
+- IRR: the rate that makes the NPV equal to zero
 
-To put these ideas into practise and understand them better, a practise question would help. **Let's say I saved £3,000 and want to leave it somewhere for 2 years.** I've got three banks to choose from 
-- **Bank A:** "Put in £3,000, get £3,300 back after 2 years"
-- **Bank B:** 4.8% a year, compounded monthly
-- **Bank C:** 4.75% a year, compounded continuously
+Fake scenario 1: 
 
- How am I going to choose the bank that's best for me? 
+I'm offered a vending machine for £5,000. It pays me £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
 
-__*Returns and annualised rates*__
-**Starting values:** $P_0 = 3000$, $P_1 = 3300$, $T= 2$ years
+**Should I buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
 
-$R = \frac{3300 - 3000}{3000} = 10\%$, so Bank A's simple annualised rate is $r = \frac{10\%}{2} = 5\%$.
+__*Present value and discount factors*__
+**Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
 
-At first glance, Bank A's 5% looks like the best deal of the three
+The present value of the £1,000 resale depends on how the 5% is quoted:
+- Annual: $1000(1.05)^{-3}$ = £863.84
+- Continuous: $1000e^{-0.15}$ = £860.71
+- Monthly: $1000\left(1 + \frac{0.05}{12}\right)^{-36}$ = £860.98
 
-__*Simple vs compound interest*__
-**Values:** $P_0 = 3000$, $r = 0.048$, $t = 2$ years, $n = 12$
+Each way, £1,000 in 3 years is only worth about £860 today. From here on I use monthly compounding.
 
-If Bank B only paid simple interest: $3000(1 + 0.048 \times 2)$ = £3,288.00
-With monthly compounding: $3000\left(1 + \frac{0.048}{12}\right)^{24}$ = £3,301.64
+__*NPV, perpetuities and geometric sums*__
+**Values:** $C = 150$ for months $1$ to $36$, $\beta = \frac{1}{1 + 0.05/12}$, resale = 1000 at month 36, price = 5000
 
-Compounding me earns me an extra £13.64, because I'm earning interest on my interest, so Bank B now beats Bank A's £3,300, even if 5% > 4.8%
+Using the geometric sum, the 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
+Adding the resale gives $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83.
+So $\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive, so the machine is worth buying.
 
-__*Effective rate (APR) and continuous compounding*__
-**Values:** $r_A = 5\%$ simple over 2 years, $r_B = 0.048$ with $n = 12$, $r_C = 0.0475$ continuous
+Say the seller instead offered £200 a year forever. At 5%, that's worth $\frac{200}{0.05}$ = £4,000, which is less than the £5,000 asking price.
 
-- Bank A: $r_{\text{eff}} = (1.10)^{1/2} - 1 = 4.881\%$
-- Bank B: $r_{\text{eff}} = \left(1 + \frac{0.048}{12}\right)^{12} - 1 = 4.907\%$
-- Bank C: $r_{\text{eff}} = e^{0.0475} - 1 = 4.864\%$, giving $3000e^{0.0475 \times 2}$ = £3,298.98
+__*Balancing assets and liabilities and market risk*__
+**Values:** $\text{NPV}_+$ = 5865.83, rates move to $r = 0.04$ or $r = 0.06$
 
-Once all three have their effective rates figured out Bank B comes out on top. Bank C compounds as often as possible but the rate is too low to make up for it. Bank A's 5% is also really only 4.881%
+A balanced price would be £5,865.83, because then $\text{NPV}_+ = \text{NPV}_-$ and $\text{NPV} = 0$.
+Say I paid exactly that, and then rates moved:
+- Rates rise to 6%: NPV = −£99.53, so I lose
+- Rates fall to 4%: NPV = +£101.88, so I gain
 
-__*The yield curve*__
-**Values:** $r(t) = 0.05 - 0.004t$, $P_0 = 3000$, $t = 2$ years
+My income is fixed, so when rates rise it's worth less in today's money. The deal was balanced, but it still carries market risk.
 
-A fourth bank, **Bank D**, offers a variable rate that starts at 5% but is expected to fall as the base rate comes down
-$\bar r(t) = \frac{1}{t}\int_0^t (0.05 - 0.004s)\,ds = 0.05 - 0.002t$
+__*IRR*__
 
-The yeld curve slopes downwards so the longer I leave the money, the lower my average rate. Over 2 years $\bar r(2) = 4.6\%$, and I'd end up with $3000e^{0.046 \times 2}$ = £3,289.10. It starts at the highest rate but ends up the worst of the four. 
+**Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
 
+Solve $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ for the monthly rate.
+This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year as an effective rate.
 
-__*Inflation and the real rate*__
-**Values:** $r_{\text{eff}} = 0.04907$ (Bank B), $i = 0.03$
+There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
 
-$r_{\text{real}} = \frac{1.04907}{1.03} - 1 = 1.85\%$ (the shortcut $4.907\% - 3\% = 1.91\%$ is close)
-
-In today's money, Bank B's £3,301.64 is worth $\frac{3301.64}{1.03^2}$ = £3,112.12. So I'm about £300 better off in pounds but only about £112 better off in what I can actually buy.
-
-**Overall**, I'd go with Bank B. It has the highest effective rate and a fixed rate protects me from falling rates in Bank D's yield curve. 
-## Solved exercises
+**Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
 
 ### Exercise 1.3 (from Exercise Sheet 1)
 *Question:£P is deposited with interest continuously compounded at rate $r(t)$.
