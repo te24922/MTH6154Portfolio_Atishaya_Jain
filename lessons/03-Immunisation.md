@@ -18,25 +18,28 @@ ________________________________________________________________________________
 
 __*Section 1: Immunisation and market risk*__
 
-The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
+Immunisation is about making sure my assets still cover my liabilities even if interest rates move. Zero order, $\text{NPV}(r_0) = 0$, only means I'm balanced at today's rate. As soon as rates change, the present values change and I could end up short. This is the market risk from Week 2. Immunisation is how you protect against it.
 
-$$D(t) = (1+r)^{-t} \{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
+$$\text{NPV}(r_0) = 0$$
 
 __*Section 2: Delta, Gamma and Redington*__
 
-NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
+Delta, $\Delta = \text{NPV}'(r_0)$, is the slope, so it tells me how much I gain or lose when rates move a little. Gamma, $\Gamma = \text{NPV}''(r_0)$, is the curvature. If it's positive, the NPV curve bends upwards. Redington immunisation needs all three conditions: the NPV is zero, the slope is flat and the curve bends up. Together they mean the NPV touches zero at $r_0$ and sits above zero either side of it, so a small move in rates, up or down, can't lose me money. It only works near $r_0$, though. A big move can take you far enough along the curve that the NPV turns negative.
 
-$$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
+$$\text{NPV}(r_0) = 0, \qquad \text{NPV}'(r_0) = 0, \qquad \text{NPV}''(r_0) \ge 0$$
 
 __*Section 3: Duration*__
 
-Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
+Duration is the average time until I get paid, where each payment time is weighted by that payment's present value. With continuous rates it's linked to Delta by $\tau = -\text{NPV}'/\text{NPV}$, so it measures how sensitive the value is to rates. Longer duration means more rate risk. If you use an annual rate instead, you get the effective duration $\tau/(1+r)$.
+
+$$\tau = \frac{\sum t_i C_i e^{-rt_i}}{\sum C_i e^{-rt_i}} = -\frac{\text{NPV}'}{\text{NPV}}, \qquad \tau_{\text{eff}} = \frac{\tau}{1+r}$$
 
 __*Section 4: Convexity and immunising in practice*__
 
-The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
+Convexity is the same weighted average, but of $t^2$ instead of $t$, so it measures how spread out the payments are. Redington then becomes three simple checks: assets and liabilities have the same PV, the same duration, and the assets have at least as much convexity. You can't immunise long liabilities using only short-dated assets, because a mix of short assets can never have a long enough duration to match.
 
-$$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
+$$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ = \text{NPV}_-, \quad \tau_+ = \tau_-, \quad c_+ \ge c_-$$
+
 
 
 
