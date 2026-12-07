@@ -69,7 +69,7 @@ $R = \frac{3300 - 3000}{3000} = 10\%$, so Bank A's simple annualised rate is $r 
 
 At first glance, Bank A's 5% looks like the best deal of the three
 
-__* Section 2: Simple vs compound interest*__
+__*Simple vs compound interest*__
 **Values:** $P_0 = 3000$, $r = 0.048$, $t = 2$ years, $n = 12$
 
 If Bank B only paid simple interest: $3000(1 + 0.048 \times 2)$ = £3,288.00
