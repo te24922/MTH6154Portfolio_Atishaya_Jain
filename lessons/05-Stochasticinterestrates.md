@@ -1,4 +1,4 @@
-# 2. Present Value
+# 5. Stochastic Interest Rates
 
 [Back to contents](../README.md)
 
@@ -16,47 +16,68 @@
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
-__*Section 1: Present value and discount factors*__
+__*Section 1: Spot rates*__
 
-The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
+A **spot rate** is the yearly rate you can lock in **today** for money up to time $T$. That's all it is.
 
-$$D(t) = (1+r)^{-t} \text{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
+You can get it straight from a discount factor (or a ZCB price, which is the same thing). Just rearrange the formula below for $s_T$. If you're given a continuous rate $r$, the spot rate is $s_T = e^r - 1$.
 
-__*Section 2: NPV, perpetuities and geometric sums*__
-
-NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
-
-$$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
-
-__*Section 3: Balancing assets and liabilities, and market risk*__
-
-Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
-
-__*Section 4: IRR*__
-
-The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
-
-$$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
+$$D(T) = \frac{1}{(1+s_T)^T}$$
 
 
+__*Section 2: Forward rates and FRAs*__
+
+An **FRA** (forward rate agreement) lets you fix a rate **today** for a deposit or loan that **starts later**. Companies like them because they get rid of the worry about rates moving in the meantime.
+
+The fair forward rate isn't plucked out of thin air. It's set by the spot rates. Depositing straight to $t_2$ has to give you the same as depositing to $t_1$ and then rolling over at the forward rate. If it didn't, someone could make free money.
+
+And that's the arbitrage. If a bank quotes a different rate, you borrow to one date, lend to the other, and use the FRA to pocket a **risk-free profit**.
+
+$$(1+f_{t_1,t_2})^{t_2-t_1} = \frac{(1+s_{t_2})^{t_2}}{(1+s_{t_1})^{t_1}}$$
+
+__*Section 3: Random interest rates*__
+
+Some future rates **can't** be locked in, so you treat them as **random**. If the continuously compounded rate is $R$, your deposit grows to $Pe^{R\Delta T}$.
+
+- If $R$ only takes a few values, the expected amount is just a **probability-weighted average**. Easy.
+- If $R$ is normal, write it as $R = \mu + \sigma Z$.
+
+For "what's the chance I end up with more than $K$?", don't panic. **Take logs, standardise to $Z$, then use the normal table.**
+
+$$P\,e^{R\Delta T}, \quad R = \mu + \sigma Z, \qquad \mathbb P(\text{cash} > K) = \mathbb P\left(Z > \frac{\ln(K/P)/\Delta T - \mu}{\sigma}\right)$$
+
+
+__*Section 4: Lognormal and the convexity adjustment*__
+
+$X$ is **lognormal** if $\ln X$ is normal, i.e. $X = e^Y$. It can never be negative, which is exactly what you want for a growth factor like $e^R$.
+
+Roll a deposit over several years with i.i.d. normal rates and the rates simply **add up in the exponent**, so the total is still lognormal. (Independence is what lets you add the variances. It's not very realistic, but it makes the maths much nicer.)
+
+The expected value gets an extra $\sigma^2/2$ each year. This is the **convexity adjustment**. It happens because $e^x$ is convex, so by Jensen's inequality $\mathbb E(e^R) > e^{\mathbb E(R)}$. **Randomness pushes the average up.**
+
+$$\mathbb E(X) = e^{\mu+\sigma^2/2}, \qquad \text{Var}(X) = e^{2\mu+\sigma^2}\left(e^{\sigma^2}-1\right), \qquad \mathbb E(P_n) = Pe^{R_1}e^{(n-1)\mu+(n-1)\sigma^2/2}$$
 
 ## My example
  What the letters mean
-- $C_i$: the cash flow at time $t_i$ (positive if I receive it, negative if I pay it)
-- $t$: time, in years; $k$: time, in months
-- $r$: the interest rate per year
-- $D(t)$: the discount factor, i.e. the value today of £1 paid at time $t$
-- $\beta$: the one-period discount factor, here $\beta = \frac{1}{1 + r/12}$ for one month
-- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the money coming in (assets) and going out (liabilities)
-- IRR: the rate that makes the NPV equal to zero
+- $s_T$: the spot rate to time $T$ (annual)
+- $D(T)$: the discount factor to time $T$
+- $`f_{t_1,t_2}`$: the forward rate from $`t_1`$ to $`t_2`$, fixed today
+- $R$: the continuously compounded rate over a future period (random)
+- $\mu$, $\sigma$: the mean and standard deviation of $R$
+- $Z$: a standard normal variable, $Z \sim N(0,1)$
+- $\Delta T$: the length of the deposit, in years
+- $K$: the target amount you want to beat
+- $P_n$: the amount after rolling the deposit for $n$ years
 
-Fake scenario 1: 
+"Attempted" real world Scenario: 
 
 I'm offered a vending machine for £5,000. It pays me £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
 
-**Should I buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
+A company knows it'll have **£1m** of spare cash in a year and wants to deposit it from $t = 1$ to $t = 2$. The 1-year spot rate is 4% and the 2-year spot rate is 4.5%.
 
-__*Present value and discount factors*__
+**The question: lock in a rate now with an FRA, or wait and take whatever rate is going?**
+
+__*Spot ratess*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
 
 The present value of the £1,000 resale depends on how the 5% is quoted:
