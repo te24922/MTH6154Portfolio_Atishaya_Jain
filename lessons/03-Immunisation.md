@@ -45,7 +45,7 @@ $$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ =
 
 ## My example
  What the letters mean
-- $\text{NPV}_+$, $\text{NPV}_-$: the present values of the assets and of the liabilities
+- $`\text{NPV}_+`$, $`\text{NPV}_-`$: the present values of the assets and of the liabilities
 - $r_0$: today's interest rate (continuously compounded)
 - $\Delta$, $\Gamma$: the first and second derivatives of the NPV at $r_0$
 - $\tau_+$, $\tau_-$: the durations of the assets and of the liabilities
