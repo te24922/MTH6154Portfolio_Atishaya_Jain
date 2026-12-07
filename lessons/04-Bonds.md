@@ -16,46 +16,48 @@
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
-__*Section 1: Immunisation and market risk*__
+__*Section 1: What is a bond?*__
 
-Immunisation is about making sure my assets still cover my liabilities even if interest rates move. Zero order, $\text{NPV}(r_0) = 0$, only means I'm balanced at today's rate. As soon as rates change, the present values change and I could end up short. This is the market risk from Week 2. Immunisation is how you protect against it.
+A bond is a loan to a company or a government. I pay a price now, and they pay me fixed amounts back later. A share makes me a part-owner instead. If the company defaults, bondholders get paid before shareholders, which makes bonds safer. Government (sovereign) bonds are often treated as risk-free, though they aren't really.
 
-$$\text{NPV}(r_0) = 0$$
+$F$ is the face value, $c$ is the coupon rate, $C$ is each coupon payment, $T$ is the maturity, and $R$ is the redemption rate, so at the end I get back $RF$. A bond is "at par" when $R = 1$, meaning I get the full face value back. If coupons are paid twice a year, each one is half the annual amount.
 
-__*Section 2: Delta, Gamma and Redington*__
 
-Delta, $\Delta = \text{NPV}'(r_0)$, is the slope, so it tells me how much I gain or lose when rates move a little. Gamma, $\Gamma = \text{NPV}''(r_0)$, is the curvature. If it's positive, the NPV curve bends upwards. Redington immunisation needs all three conditions: the NPV is zero, the slope is flat and the curve bends up. Together they mean the NPV touches zero at $r_0$ and sits above zero either side of it, so a small move in rates, up or down, can't lose me money. It only works near $r_0$, though. A big move can take you far enough along the curve that the NPV turns negative.
+__*Section 2: Zero-coupon bonds and their yield*__
 
-$$\text{NPV}(r_0) = 0, \qquad \text{NPV}'(r_0) = 0, \qquad \text{NPV}''(r_0) \ge 0$$
+A zero-coupon bond pays nothing until maturity and then pays the face value $F$ in one go. Treasury bills work like this. It sells for less than $F$ because I'm waiting to be paid, and the difference between the price and $F$ is effectively my interest. Its yield is just the simple annualised return.
 
-__*Section 3: Duration*__
+$$\text{yield} = \frac{1}{T}\cdot\frac{F-P}{P}$$
 
-Duration is the average time until I get paid, where each payment time is weighted by that payment's present value. With continuous rates it's linked to Delta by $\tau = -\text{NPV}'/\text{NPV}$, so it measures how sensitive the value is to rates. Longer duration means more rate risk. If you use an annual rate instead, you get the effective duration $\tau/(1+r)$.
+__*Section 3: Fair price and no-arbitrage*__
 
-$$\tau = \frac{\sum t_i C_i e^{-rt_i}}{\sum C_i e^{-rt_i}} = -\frac{\text{NPV}'}{\text{NPV}}, \qquad \tau_{\text{eff}} = \frac{\tau}{1+r}$$
+An arbitrage is a strategy that costs nothing today, can't lose money, and might make some. We assume these don't exist ("no free lunches"). A ZCB therefore has to cost exactly $D(T)F$. If it were cheaper, I'd borrow the money, buy it, and pocket the difference at maturity. If it were dearer, I'd sell one, put enough in the bank to cover the payment, and keep the rest. A coupon bond is just a list of payments, so its fair price is each payment discounted back and added up.
 
-__*Section 4: Convexity and immunising in practice*__
+$$\text{ZCB price} = D(T)F = e^{-rT}F, \qquad V = \sum_i D(t_i)C_i + D(t_n)RF$$
 
-Convexity is the same weighted average, but of $t^2$ instead of $t$, so it measures how spread out the payments are. Redington then becomes three simple checks: assets and liabilities have the same PV, the same duration, and the assets have at least as much convexity. You can't immunise long liabilities using only short-dated assets, because a mix of short assets can never have a long enough duration to match.
+__*Section 4: Bond yield*__
 
-$$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ = \text{NPV}_-, \quad \tau_+ = \tau_-, \quad c_+ \ge c_-$$
+A bond's yield is the IRR from Week 2: the single rate that makes paying the price today exactly worth the future cash flows. There's usually no formula for it once there are several payments, so you solve for it numerically, for example with trial and error, Goal Seek or Newton–Raphson. Price and yield move in opposite directions. A higher rate discounts the future payments more, so they're worth less today.
 
-This is for continuous rates. With an annual rate the convexity picks up an extra factor, $c = \frac{\sum t_i(t_i+1)C_i(1+r)^{-t_i}}{\sum C_i(1+r)^{-t_i}} \times (1+r)^{-2}$, but the Redington check works the same way.
+$$-V + \sum_i \frac{C_i}{(1+r)^{t_i}} + \frac{RF}{(1+r)^{t_n}} = 0$$
 
 
 ## My example
  What the letters mean
-- $`\text{NPV}_+`$, $`\text{NPV}_-`$: the present values of the assets and of the liabilities
-- $r_0$: today's interest rate (continuously compounded)
-- $\Delta$, $\Gamma$: the first and second derivatives of the NPV at $r_0$
-- $\tau_+$, $\tau_-$: the durations of the assets and of the liabilities
-- $c_+$, $c_-$: the convexities of the assets and of the liabilities
-- $Q$: the amount held in cash today
-- $P$: the face value of the zero-coupon bond (what it pays at maturity)
+- $F$: the face value of the bond
+- $c$: the coupon rate per year; $C$: each coupon payment
+- $T$: the maturity (when the bond ends), in years
+- $R$: the redemption rate, so the final repayment is $RF$
+- $P$: the price of a zero-coupon bond
+- $V$: the price (value) of a coupon bond
+- $D(t)$: the discount factor, i.e. the value today of £1 paid at time $t$
+- $r$: the interest rate (continuous in section 3, annual in section 4)
+- $\beta$: the one-year discount factor, $\beta = \frac{1}{1+r}$
 
- Here's another fake scenario because I'm grand: 
+ Here's an imaginary scenario (had to change the vocabulary from "fake" to "imaginary" for variety's sake): 
 
- A company has to pay £20,000 in 3 years and £50,000 in 8 years. The rate is 5%, compounded continuously. **How should it invest today so that it can always cover these payments, even if rates move?**
+I've got around £1,000 to invest and I'm looking at a 3-year company bond with a face value of £1,000, 6% coupons paid twice a year, and a redemption rate of 98%. The interest rate is 5% a year, continuously compounded. **What should I pay for it, and what return would I be getting?**
+
 
 *Immunisation and market risk*
 **Values:** liabilities of 20000 at $t = 3$ and 50000 at $t = 8$, $r_0 = 0.05$
