@@ -6,7 +6,7 @@
 
 *This week covers five concepts when talking about Interest Rates*
 
-+**Returns and annualised rates**+
+**Returns and annualised rates**
 
 **Simple vs compound interest**
 
