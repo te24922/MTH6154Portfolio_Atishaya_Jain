@@ -135,25 +135,43 @@ The convexity adjustment therefore adds £180.32 to the expected value. It is sm
 **Conclusion:** the company should take the FRA. It guarantees £1,050,024.04 with no rate risk, whereas the unhedged deposit has a lower expected value under the normal model and less than a 50% chance of doing better. The FRA transfers the rate risk to the bank.
 
 
-### Exercise 1.4 (from Exercise Sheet 2)
-*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
-    (b) today, 
-    (c) in 10 years.
-*
-**Values:** $C = 2500$, $r = 0.04$
+### Exercise 1.1 (Sheet 5)
+*Question: The rate for a one-year deposit made in a year's time is $R = 3\%$ with probability 0.3, or $R = 3.5\%$ with probability 0.7. A deposit of £P is made. Find the amount at the end of the deposit and its expected value if 
+(a) $R$ is continuously compounded
+(b) $R$ is the effective rate.**
 
-(a) $\frac{C}{r} = \frac{2500}{0.04}$ = £62,500
+**Values:** $R = 0.03$ (probability 0.3) or $R = 0.035$ (probability 0.7)
 
-(b) This is the same as (a) plus one extra payment today, which doesn't need discounting: £62,500 + £2,500 = £65,000
+(a) The growth factor is $e^R$, so the amount at the end is a random variable:
+- $Pe^{0.03} = 1.030455P$ with probability 0.3
+- $Pe^{0.035} = 1.035620P$ with probability 0.7
 
-(c) From year 9, this looks just like part (a), so it's worth £62,500 at year 9. Discounting that back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
+$$\mathbb E(Pe^R) = P\left(0.3e^{0.03} + 0.7e^{0.035}\right) = 1.034070P$$
 
-The later the payments start, the less the perpetuity is worth today.
+(b) The growth factor is $1 + R$:
+- $1.03P$ with probability 0.3
+- $1.035P$ with probability 0.7
 
-### Exercise 1.5 (from Exercise Sheet 2)
-*Question:* What is the present value of a perpetuity if interest rates are zero or negative?
+$$\mathbb E(P(1+R)) = P(0.3 \times 1.03 + 0.7 \times 1.035) = 1.0335P$$
 
-$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
+The two conventions give similar but not identical answers, since they differ only in how the rate is compounded over the year.
+
+### Exercise 1.2 (Sheet 5)
+*Question:Treating the same $R$ as a continuously compounded rate, find (a) $\mathbb E(R)$, 
+(b) $e^{\mathbb E(R)}$
+(c) $\mathbb E(e^R)$
+(d) state whether $\mathbb E(e^R)$ should equal $e^{\mathbb E(R)}$.* 
+
+**Values:** $R = 0.03$ (probability 0.3) or $R = 0.035$ (probability 0.7)
+
+(a) $\mathbb E(R) = 0.3 \times 0.03 + 0.7 \times 0.035 = 0.0335 = 3.35\%$
+
+(b) $e^{\mathbb E(R)} = e^{0.0335} = 1.034067$
+
+(c) $\mathbb E(e^R) = 0.3e^{0.03} + 0.7e^{0.035} = 1.034070$
+
+(d) No. Since $e^x$ is convex, Jensen's inequality gives $\mathbb E(e^R) > e^{\mathbb E(R)}$. The expected growth factor (1.034070) is slightly larger than the growth factor at the expected rate (1.034067). This difference is the convexity adjustment from the summary.
+
 
 ## Spreadsheet
 
