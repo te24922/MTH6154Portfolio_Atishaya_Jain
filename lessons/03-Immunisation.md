@@ -1,38 +1,38 @@
-# 2. Present Value
+# 2. Immunisation
 
 [Back to contents](../README.md)
 
 ## Summary
 
-*This week covers four concepts when talking about present Value*
+*This week covers four concepts when talking about Immunisation*
 
-**Present Value and discount factors**
+**Immunisation and market risk**
 
-**NPV, perpetuities and geometric sums**
+**Delta, Gamma and Redington**
 
-**Balancing assets and liabilities and market risk**
+**Duration**
 
-**IRR**
+**Convexity and immunising in practice**
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
-__*Section 1: Present value and discount factors*__
+__*Section 1: Immunisation and market risk*__
 
 The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
 
 $$D(t) = (1+r)^{-t} \{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
 
-__*Section 2: NPV, perpetuities and geometric sums*__
+__*Section 2: Delta, Gamma and Redington*__
 
 NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
 
 $$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
 
-__*Section 3: Balancing assets and liabilities, and market risk*__
+__*Section 3: Duration*__
 
 Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
 
-__*Section 4: IRR*__
+__*Section 4: Convexity and immunising in practice*__
 
 The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
 
