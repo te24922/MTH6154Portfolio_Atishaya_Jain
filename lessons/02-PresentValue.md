@@ -26,7 +26,7 @@ __*Section 2: NPV, perpetuities and geometric sums*__
 
 NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
 
-$$\text{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
+$$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
 
 __*Section 3: Balancing assets and liabilities, and market risk*__
 
