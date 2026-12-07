@@ -23,7 +23,7 @@ A bond is a loan to a company or a government. I pay a price now, and they pay m
 $F$ is the face value, $c$ is the coupon rate, $C$ is each coupon payment, $T$ is the maturity, and $R$ is the redemption rate, so at the end I get back $RF$. A bond is "at par" when $R = 1$, meaning I get the full face value back. If coupons are paid twice a year, each one is half the annual amount.
 
 
-__*Section 2: Zero-coupon bonds and their yield*__
+__*Section 2: Zero-coupon bonds (ZCB) and their yield*__
 
 A zero-coupon bond pays nothing until maturity and then pays the face value $F$ in one go. Treasury bills work like this. It sells for less than $F$ because I'm waiting to be paid, and the difference between the price and $F$ is effectively my interest. Its yield is just the simple annualised return.
 
@@ -34,6 +34,8 @@ __*Section 3: Fair price and no-arbitrage*__
 An arbitrage is a strategy that costs nothing today, can't lose money, and might make some. We assume these don't exist ("no free lunches"). A ZCB therefore has to cost exactly $D(T)F$. If it were cheaper, I'd borrow the money, buy it, and pocket the difference at maturity. If it were dearer, I'd sell one, put enough in the bank to cover the payment, and keep the rest. A coupon bond is just a list of payments, so its fair price is each payment discounted back and added up.
 
 $$\text{ZCB price} = D(T)F = e^{-rT}F, \qquad V = \sum_i D(t_i)C_i + D(t_n)RF$$
+
+This is also why the discount factor $D(t)$ is just the price of a ZCB that pays £1 at time $t$. Behind all of this is the law of one price: if two things pay out exactly the same in every situation, they must cost the same today.
 
 __*Section 4: Bond yield*__
 
@@ -58,47 +60,58 @@ $$-V + \sum_i \frac{C_i}{(1+r)^{t_i}} + \frac{RF}{(1+r)^{t_n}} = 0$$
 
 I've got around £1,000 to invest and I'm looking at a 3-year company bond with a face value of £1,000, 6% coupons paid twice a year, and a redemption rate of 98%. The interest rate is 5% a year, continuously compounded. **What should I pay for it, and what return would I be getting?**
 
+*What a bond is*
+**Values:** $F = 1000$, $c = 0.06$ (semi-annual), $T = 3$, $R = 0.98$
 
-*Immunisation and market risk*
-**Values:** liabilities of 20000 at $t = 3$ and 50000 at $t = 8$, $r_0 = 0.05$
+Each coupon is $\frac{0.06}{2} \times 1000$ = £30, paid at $t = 0.5, 1, \dots, 3$, which is 6 coupons.
+The cash flows are:
+- $-V$ at $t = 0$
+- £30 at $t = 0.5, 1, 1.5, 2, 2.5$
+- £30 + £980 = £1,010 at $t = 3$
 
-$\text{NPV}_- = 20000e^{-0.15} + 50000e^{-0.4}$ = £17,214.16 + £33,516.00 = £50,730.16
+It isn't at par, because I only get 98% of the face value back.
 
-If the company just keeps £50,730.16 in cash, it's balanced at 5% (zero order). But:
-- if rates fall to 4%, the liabilities are worth £54,045.86, so it's £3,315.70 short
-- if rates rise to 6%, it's £3,085.59 ahead
+*Zero-coupon bonds and their yield*
 
-Zero order alone leaves it exposed to market risk.
+**Values:** $F = 1000$, $P = 950$, $T = 1$
 
-*Delta, Gamma and Redington*
-**Values:** assets = cash $Q$ plus a 10-year zero-coupon bond paying $P$
+To compare, a 1-year Treasury bill pays £1,000 and costs £950.
+$\text{yield} = \frac{1}{1}\cdot\frac{1000 - 950}{950} = 5.26\%$
 
-I want the NPV to be zero, the slope ($\Delta$) to be zero and the curvature ($\Gamma$) to be positive. Matching PVs gives the first condition, matching durations makes $\Delta = 0$, and checking convexity covers $\Gamma \ge 0$.
+I'm paying less than £1,000 because I have to wait a year. The £50 difference is my interest.
 
- *Duration*
-**Values:** $\text{NPV}_- = 50730.16$, bond duration = 10, cash duration = 0
+*Fair price and no-arbitrage*
+   
+**Values:** $r = 0.05$ (continuous), a 2-year ZCB with $F = 1000$ quoted at £895, then the coupon bond's cash flows from section 1
 
-$\tau_- = \frac{3 \times 17214.16 + 8 \times 33516.00}{50730.16} = 6.30$ years
+The fair price of the ZCB is $1000e^{-0.1}$ = £904.84, but it's quoted at £895, so it's too cheap:
+1. Today, I borrow £895 and buy the bond. My net position is 0.
+2. In 2 years, I receive £1,000 and repay $895e^{0.1}$ = £989.13.
+3. That leaves £10.87 of risk-free profit, which is an arbitrage. So the price has to be £904.84.
 
-The bond's PV has to carry all the duration, since cash has none: $10 \times \text{PV}_{\text{bond}} = 6.30 \times 50730.16$, so the bond's PV is £31,977.05.
-That means $P = 31977.05e^{0.5}$ = £52,721.24, and $Q = 50730.16 - 31977.05$ = £18,753.11.
+If it were quoted too high, say at £915, I'd sell one and put £904.84 in the bank to cover the £1,000 I'd owe, keeping £10.16 today.
 
-*Convexity and immunising in practice*
-**Values:** $c_-$ from the liabilities, $c_+$ from the bond (cash adds nothing)
+The coupon bond's fair price is:
+$V = \sum_{k=1}^{5} 30e^{-0.05 \times 0.5k} + 1010e^{-0.15}$ = £1,008.56
 
-$c_- = \frac{3^2 \times 17214.16 + 8^2 \times 33516.00}{50730.16} = 45.34$
-$c_+ = \frac{10^2 \times 31977.05}{50730.16} = 63.03$
+**Bond yield*
 
-Since $c_+ \ge c_-$, the company is Redington immunised. Checking with the surplus $\text{NPV}_+ - \text{NPV}_-$:
-- at 4%: +£47.36
-- at 6%: +£42.57
+**Values:** $V = 1008.56$, the cash flows from section 1, $\beta = \frac{1}{1+r}$
 
-It gains a little whichever way rates move. If the company could only buy 5-year bonds, this wouldn't work: any mix of cash and 5-year bonds has a duration of at most 5, which is short of the 6.30 needed.
+Solve $-1008.56 + 30(\beta^{0.5} + \beta + \beta^{1.5} + \beta^2 + \beta^{2.5}) + 1010\beta^3 = 0$ for $r$.
+Using Goal Seek, the yield is $r = 5.127\%$. That's the same as $e^{0.05} - 1$, the 5% continuous rate written as an annual one. With a single rate and no risk of default, the yield is just the interest rate.
 
-**Overall**, the company should hold £18,753.11 in cash and buy a 10-year zero-coupon bond paying £52,721.24. Simply holding £50,730.16 in cash would leave it more than £3,000 short if rates fell by 1%.
+Pricing the same bond at different yields:
+- at 4%: £1,039.37
+- at 5%: £1,011.97
+- at 6%: £985.58
+
+As the yield goes up, the price goes down.
+
+**Overall**, I'd pay no more than £1,008.56 for this bond. At that price I'd earn 5.127% a year, which is exactly the interest rate. If the market price were lower, the yield would be higher and the bond would be a better deal. In real life, a company bond should also pay a bit extra (a credit spread) to make up for the risk of default.
 
 
-### Exercise 1.2 (from Exercise Sheet 3)
+Exercise 1.2 (from Exercise Sheet 3)
 *Question:  At 4% continuous, find the PV, duration, effective duration and convexity of 
 (a) £1,000 at year 2 and £500 at year 3
 (b) a liability of £1,500 at years 3 and 4.*
@@ -115,19 +128,29 @@ It gains a little whichever way rates move. If the company could only buy 5-year
 
 The durations are just under 2.5 and 3.5 years, the midpoints of the payment times, because the earlier payments are discounted less and so get more weight.
 
+## Solved exercises
 
-### Exercise 1.5 (from Exercise Sheet 3)
-*Question:  Assets pay £2m at year 1 and £14m at year 2, liabilities are £9m at years 3 and 4, and the rate is 7.54%. (a) Check that the PVs are equal
-(b) compare the durations
-(c) find the profit or loss if the rate rises to 8%.*
+**Exercise 1.1 (from Exercise Sheet 4)**
+Exercise 2 (Sheet 3)
+*Question:** Write down the cash flows of a 3-year bond with face value £200,000, semi-annual coupons at 6% a year, redeemable at par.:* 
+**Values:** $F = 200000$, $c = 0.06$ (semi-annual), $T = 3$, $R = 1$
 
-**Values:** $\beta = \frac{1}{1.0754} = 0.930$, then $\beta = \frac{1}{1.08} = 0.926$ (in £m)
+Each coupon is $\frac{0.06}{2} \times 200000$ = £6,000, paid at $t = 0.5, 1, 1.5, 2, 2.5, 3$. At par, the final payment is the full £200,000.
 
-(a) Assets: $2\beta + 14\beta^2$ = 14.0, and liabilities: $9\beta^3 + 9\beta^4$ = 14.0. So they're equal to 3 s.f. 
+Cash flows at $t = 0.5, 1, \dots, 3$: (£6,000, £6,000, £6,000, £6,000, £6,000, £206,000)
 
-(b) The assets pay out within 2 years, so their duration is at most 2. The liabilities come at 3–4 years, so their duration is at least 3. The durations don't match, so it isn't first-order immunised. When rates rise, the liabilities lose more value than the assets, so the company gains. When rates fall, it loses.
+(mostly just calculator work here)
 
-(c) At 8%: assets = £13.855m and liabilities = £13.760m, so the profit is £0.0948m = £94,800.
+**Exercise 1.7 (Sheet 4)**
+*Question:* Unit zero-coupon bonds maturing at 0.5, 1, 1.5 and 2 years are priced at 0.95, 0.92, 0.86 and 0.84. What are these numbers also called? Find the no-arbitrage price of a 2-year bond with face value £500,000, semi-annual coupons at 4% a year, and no redemption payment.* 
+
+**Values:** $D(0.5) = 0.95$, $D(1) = 0.92$, $D(1.5) = 0.86$, $D(2) = 0.84$, $F = 500000$, $c = 0.04$ (semi-annual), $R = 0$
+
+The prices of £1 zero-coupon bonds are the discount factors $D(t)$.
+
+Each coupon is $\frac{0.04}{2} \times 500000$ = £10,000, paid at $t = 0.5, 1, 1.5, 2$, with nothing repaid at the end.
+
+$V = 10000(0.95 + 0.92 + 0.86 + 0.84) = 10000 \times 3.57$ = £35,700
 
 ## Spreadsheet
 
