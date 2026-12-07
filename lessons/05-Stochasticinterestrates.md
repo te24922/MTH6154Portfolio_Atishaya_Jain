@@ -80,33 +80,31 @@ A company knows it'll have **£1m** of spare cash in a year and wants to deposit
 __*Spot ratess*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
 
-The present value of the £1,000 resale depends on how the 5% is quoted:
-- Annual: $1000(1.05)^{-3}$ = £863.84
-- Continuous: $1000e^{-0.15}$ = £860.71
-- Monthly: $1000\left(1 + \frac{0.05}{12}\right)^{-36}$ = £860.98
+**Values:** $`s_1 = 0.04`$, $`s_2 = 0.045`$
 
-Each way, £1,000 in 3 years is only worth about £860 today. From here on I use monthly compounding.
+$D(1) = \frac{1}{1.04} = 0.9615$ and $D(2) = \frac{1}{1.045^2} = 0.9157$
 
-__*NPV, perpetuities and geometric sums*__
-**Values:** $C = 150$ for months $1$ to $36$, $\beta = \frac{1}{1 + 0.05/12}$, resale = 1000 at month 36, price = 5000
+These are just the prices today of ZCBs paying £1 at years 1 and 2.
 
-Using the geometric sum, the 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
-Adding the resale gives $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83.
-So $\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive, so the machine is worth buying.
 
-Say the seller instead offered £200 a year forever. At 5%, that's worth $\frac{200}{0.05}$ = £4,000, which is less than the £5,000 asking price.
+__* Forward rates and FRAs*__
+**Values:** $`s_1 = 0.04`$, $`s_2 = 0.045`$, $`t_1 = 1`$, $`t_2 = 2`$, deposit = 1000000
 
-__*Balancing assets and liabilities and market risk*__
-**Values:** $\text{NPV}_+$ = 5865.83, rates move to $r = 0.04$ or $r = 0.06$
+$$1 + f_{1,2} = \frac{1.045^2}{1.04} \quad\Rightarrow\quad f_{1,2} = 5.00\%$$
 
-A balanced price would be £5,865.83, because then $\text{NPV}_+ = \text{NPV}_-$ and $\text{NPV} = 0$.
-Say I paid exactly that, and then rates moved:
-- Rates rise to 6%: NPV = −£99.53, so I lose
-- Rates fall to 4%: NPV = +£101.88, so I gain
+With the FRA, the company pays in £1m at $t = 1$ and gets back $1000000 \times 1.05$ = **£1,050,024.04** at $t = 2$. Guaranteed, whatever rates do.
 
-My income is fixed, so when rates rise it's worth less in today's money. The deal was balanced, but it still carries market risk.
+The forward rate is higher than both spot rates. That's because the curve slopes upwards.
 
-__*IRR*__
+**What if a bank offered 5.5% instead?** That's too generous, so the company would:
+1. Today, borrow £961,538.46 (£1m × $D(1)$) for 2 years at 4.5%, and deposit it for 1 year at 4%.
+2. At $t = 1$, the deposit pays £1m. Put it into the FRA.
+3. At $t = 2$, the FRA pays £1,055,000 and you repay £1,050,024.04.
+
+That leaves **£4,975.96 for free**, which is an arbitrage. So the fair rate **must** be 5.00%.
+
+
+__*Random interest rates*__
 
 **Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
 
