@@ -96,23 +96,25 @@ There's one negative cash flow at the start and only positive ones after it, so 
 
 **Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
 
-### Exercise 1.3 (from Exercise Sheet 1)
-*Question:£P is deposited with interest continuously compounded at rate $r(t)$.
-Write down 
-(a) the yield curve $\bar r(t)$
-(b) the bank balance at time $t$.*
+### Exercise 1.4 (from Exercise Sheet 2)
+*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
+    (b) today, 
+    (c) in 10 years.
+*
+**Values:** $C = 2500$, $r = 0.04$
 
-(a)$\bar r(t) = \frac{1}{t}\int_0^t r(s)\,ds$, which is the average rate from now up to time $t$.
-(b) $P_t = P\exp\left(\int_0^t r(s)\,ds\right) = P e^{\bar r(t)\,t}$, so the balance grows as if it earned the average rate the whole time.
+(a) $\frac{C}{r} = \frac{2500}{0.04}$ = £62,500
 
-### Exercise 1.6 (from Exercise Sheet 1)
-*Question:Credit card A charges 23.4% compounded daily, B charges 23.5% compounded monthly, and C charges 24.2% compounded annually. Which is the best deal?.*
+(b) This is the same as (a) plus one extra payment today, which doesn't need discounting: £62,500 + £2,500 = £65,000
 
-- Company A: $r_{\text{eff}} = \left(1 + \frac{0.234}{365}\right)^{365} - 1$ = 26.35%
-- Company B: $r_{\text{eff}} = \left(1 + \frac{0.235}{12}\right)^{12} - 1$ = 26.20%
-- Company C: $r_{\text{eff}} = 24.2\%$ (compounded once a year, so the effective rate is the same as the nominal rate)
+(c) From year 9, this looks just like part (a), so it's worth £62,500 at year 9. Discounting that back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
 
-**Answer:** Company C is the best deal. As the borrower I want the lowest effective rate, and C's 24.2% is the lowest even though its advertised rate is the highest. A has the lowest advertised rate but compounds daily, which makes it the most expensive.
+The later the payments start, the less the perpetuity is worth today.
+
+### Exercise 1.5 (from Exercise Sheet 2)
+*Question:* What is the present value of a perpetuity if interest rates are zero or negative?
+
+$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
 
 ## Spreadsheet
 
