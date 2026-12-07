@@ -53,13 +53,11 @@ $$c = \frac{\sum t_i^2 C_i e^{-rt_i}}{\sum C_i e^{-rt_i}}, \qquad \text{NPV}_+ =
 - $Q$: the amount held in cash today
 - $P$: the face value of the zero-coupon bond (what it pays at maturity)
 
-Fake scenario 1: 
+ Here's another fake scenario because I'm grand: 
 
-I'm offered a vending machine for £5,000. It pays me £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
+A company has to pay £20,000 in 3 years and £50,000 in 8 years. The rate is 5%, compounded continuously. **How should it invest today so that it can always cover these payments, even if rates move?**
 
-**Should I buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
-
-__*Present value and discount factors*__
+__*Immunisation and market risk*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
 
 The present value of the £1,000 resale depends on how the 5% is quoted:
