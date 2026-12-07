@@ -16,25 +16,29 @@
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
-__*Section 1: Returns and annualised rates*__
+__*Section 1: Present value and discount factors*__
 
-An interest rate is how much your money grows over a period. The return as a percentage of what you put in is $R = \frac{P_1 - P_0}{P_0}$. Dividing by the time in years gives $r = \frac{R}{T}$, a yearly rate you can use to compare deals of any length.
+The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
 
-__*Section 2: Simple vs compound interest*__
+$$D(t) = (1+r)^{-t} \text{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
 
-Simple interest is only paid on the original amount, $P_t = P_0(1 + rt)$. Compound interest also pays interest on the interest you've already earned, $P_t = P_0\left(1 + \frac{r}{n}\right)^{nt}$, so it always grows faster.
+__*Section 2: NPV, perpetuities and geometric sums*__
 
-__*Section 3: Effective rate (APR) and continuous compounding*__
+NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
 
-The effective rate is what you actually earn over a year once you count how often interest is added: $r_{\text{eff}} = \left(1 + \frac{r}{n}\right)^n - 1$. Compounding more often raises it because interest starts earning interest sooner, but the gains level off. The limit is continuous compounding, $P_t = P_0 e^{rt}$.
+$$\text{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
 
-__*Section 4: The yield curve*__
+__*Section 3: Balancing assets and liabilities, and market risk*__
 
-Rates change over time, so $\bar r(t) = \frac{1}{t}\int_0^t r(s)\,ds$ is the average rate from now up to time $t$. Plotting $\bar r(t)$ against how long you invest for gives the yield curve.
+Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
 
-__*Section 5: Inflation and the real rate*__
+__*Section 4: IRR*__
 
-Inflation pushes prices up, so having more pounds doesn't always mean you can buy more. The real rate shows how much your buying power actually grows: $r_{\text{real}} = \frac{1 + r}{1 + i} - 1 \approx r - i$.
+The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
+
+$$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
+
+
 
 ## My example
 What the letters mean
