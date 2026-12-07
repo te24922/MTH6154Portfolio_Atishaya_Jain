@@ -16,12 +16,13 @@
 
 **Inflation and the real rate**
 
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 
 __*Section 1: Returns and annualised rates*__
 
 An interest rate is how much your money grows over a period. The return as a percentage of what you put in is $R = \frac{P_1 - P_0}{P_0}$. Dividing by the time in years gives $r = \frac{R}{T}$, a yearly rate you can use to compare deals of any length.
 
-__* Section 2: Simple vs compound interest*__
+__*Section 2: Simple vs compound interest*__
 
 Simple interest is only paid on the original amount, $P_t = P_0(1 + rt)$. Compound interest also pays interest on the interest you've already earned, $P_t = P_0\left(1 + \frac{r}{n}\right)^{nt}$, so it always grows faster.
 
