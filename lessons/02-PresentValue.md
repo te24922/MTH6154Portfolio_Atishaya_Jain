@@ -52,9 +52,9 @@ $$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
 
 Fake scenario 1: 
 
-I'm offered a vending machine for £5,000. It pays me £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
+A guy who makes his living flipping faulty printing press machines is offered one for £5,000. It pays him £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
 
-**Should I buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
+**Should he buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
 
 __*Present value and discount factors*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
@@ -94,7 +94,7 @@ This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a yea
 
 There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
 
-**Overall**, I'd buy it. The NPV is positive and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
+**Overall**, He should buy it. The NPV is positive, and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
 
 ### Exercise 1.4 (from Exercise Sheet 2)
 *Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
@@ -114,7 +114,7 @@ The later the payments start, the less the perpetuity is worth today.
 ### Exercise 1.5 (from Exercise Sheet 2)
 *Question:* What is the present value of a perpetuity if interest rates are zero or negative?
 
-$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
+$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$, then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
 
 ## Spreadsheet
 
