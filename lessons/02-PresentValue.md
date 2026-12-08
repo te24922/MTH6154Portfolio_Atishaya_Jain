@@ -118,5 +118,5 @@ $\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
+[02-PresentValue.xlsx](../spreadsheets/02-PresentValue.xlsx): what it
 does, which cells to change and what to look at.
