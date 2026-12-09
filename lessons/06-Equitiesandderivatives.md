@@ -133,6 +133,6 @@ $$-10r = \ln(0.467) = -0.7614 \quad\Rightarrow\quad r = 7.62\%$$
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
+[06-EquitiesandDerivatives.xlsx](../spreadsheets06-EquitiesandDerivatives.xlsx): what it
 does, which cells to change and what to look at.
 
