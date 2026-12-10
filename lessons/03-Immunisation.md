@@ -112,5 +112,5 @@ In (b) the payments are equal, so the duration is just under 3.5 because the ear
 
 ## Spreadsheet
 
-[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.xlsx): what it
-does, which cells to change and what to look at.
+[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.xlsx): 
+Uses Exercise 3 from Sheet 3, liabilities of £20m at 10 years and £40m at 15 years at 7% continuous, covered with cash and a 25-year zero-coupon bond. Change the rate and bond maturity in B6:B7, or the liabilities in B10:C11. B15:B23 give the PV, duration, convexity, how much to put in the bond and in cash, and whether it's Redington immunised. Rows 26–42 show the surplus at rates from 3% to 11%: it's zero at 7% and positive either side. If you make the bond shorter than the liabilities' duration, the cash goes negative and B23 says it isn't possible.
