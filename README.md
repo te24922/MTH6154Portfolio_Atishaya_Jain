@@ -18,4 +18,5 @@ module MTH6154 Financial Mathematics I.
 ## AI use
 
 -AI was used for correcting Latex formatting on certain areas where errors were initially made
+
 -AI was also used for correcting excel formulas on the accompanying spreadhseets
