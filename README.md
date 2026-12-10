@@ -21,4 +21,4 @@ module MTH6154 Financial Mathematics I.
 
 -AI was also used for correcting excel formulas on the accompanying spreadhseets
 
-Checking mycalculations and draft pages for mistakes
+-Checking my calculations for mistakes
