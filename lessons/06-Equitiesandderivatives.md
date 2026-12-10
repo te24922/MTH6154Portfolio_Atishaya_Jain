@@ -133,6 +133,6 @@ $$-10r = \ln(0.467) = -0.7614 \quad\Rightarrow\quad r = 7.62\%$$
 
 ## Spreadsheet
 
-[06-EquitiesandDerivatives.xlsx](../spreadsheets/06-EquitiesandDerivatives): what it
+[06-EquitiesandDerivativess.xlsx](../spreadsheets06-EquitiesandDerivatives): what it
 does, which cells to change and what to look at.
 
