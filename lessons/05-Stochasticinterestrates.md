@@ -123,5 +123,5 @@ $\mathbb E(P(1+R)) = P(0.3 \times 1.03 + 0.7 \times 1.035) = 1.0335P$
 
 ## Spreadsheet
 
-[05-StochasticInterestRates.xlsx](../spreadsheets/05-StochasticInterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[05-StochasticInterestRates.xlsx](../spreadsheets/05-StochasticInterestRates.xlsx):
+Uses Exercise 6 from Sheet 5, £100 deposited for 10 years with i.i.d. normal rates of mean 5.7% and variance 0.0008. Change the deposit, years, mean, variance and threshold in B6:B10. B15:B17 give the expected value (£177.54), the value without the convexity adjustment (£176.83) and the difference (£0.71). B18:B20 work out the chance of ending above 1.1 times the expected value, which is 13.3%. Rows 23–33 show both expected values year by year, and the gap gets bigger the longer the money is left.
