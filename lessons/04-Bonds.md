@@ -113,6 +113,5 @@ $V = 10000(0.95 + 0.92 + 0.86 + 0.84) = 10000 \times 3.57$ = £35,700
 
 ## Spreadsheet
 
-[04-Bonds.xlsx](../spreadsheets/04-Bonds.xlsx): what it
-does, which cells to change and what to look at.
-
+[04-Bonds.xlsx](../spreadsheets/04-Bonds.xlsx):
+Uses Exercise 10 from Sheet 4, a £100 bond with 8% coupons paid twice a year and 7 years left, where the next coupon is in 8 days but I don't get it. Change the inputs in B6:B11. The table from row 20 lists each payment's time, cash flow, discount factor and PV, and B17 adds them up to the price (£111.68 at a 6% yield). G6:H14 reprice the bond at yields from 2% to 10%, and the price falls from £139.03 to £91.02, so you can see price and yield move opposite ways. The table has room for 40 payments.
