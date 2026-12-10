@@ -18,26 +18,20 @@ ________________________________________________________________________________
 
 __*Section 1: Present value and discount factors*__
 
-The present value of £C paid at time $t$ is how much I'd need to put in the bank today to have £C at time $t$. The discount factor $D(t)$ is the present value of £1 paid at time $t$, so it works like an exchange rate between "pounds at time $t$" and "pounds today". I can't just add up money from different dates, because £1 today is worth more than £1 in the future. I have to turn everything into today's pounds first.
+£1 today is worth more than £1 later, so money from different dates can't just be added up. The discount factor $D(t)$ is what £1 paid at time $t$ is worth today, and it depends on how the rate is compounded: $D(t) = (1+r)^{-t}$ annually, $D(t) = e^{-rt}$ continuously, or $D(t) = \left(1 + \frac{r}{12}\right)^{-k}$ monthly over $k$ months.
 
-$$D(t) = (1+r)^{-t} \text{ (annual)} \qquad D(t) = e^{-rt} \text{ (continuous)} \qquad D(t) = \left(1 + \tfrac{r}{12}\right)^{-k} \text{ (monthly, } k \text{ months)}$$
 
 __*Section 2: NPV, perpetuities and geometric sums*__
 
-NPV (net present value) is what you get when you discount every cash flow back to today and add them up. Regular payments form a geometric series, so instead of adding them one by one I can use "first minus the one after the last, over one minus the ratio". A perpetuity pays £C every year forever, and summing that infinite series gives just $C/r$.
-
-$$\{NPV} = \sum_i D(t_i)\,C_i \qquad x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x} \qquad \text{Perpetuity} = \frac{C}{r}$$
+NPV is every cash flow discounted to today and added up, $\text{NPV} = \sum_i D(t_i)\,C_i$. Regular payments make a geometric series, so $x^a + \dots + x^b = \frac{x^a - x^{b+1}}{1-x}$ saves adding them one at a time. A perpetuity pays £C a year forever and is worth $\frac{C}{r}$.
 
 __*Section 3: Balancing assets and liabilities, and market risk*__
 
-Assets are money coming in and liabilities are money going out. They're balanced when the NPV is zero, which means what comes in exactly pays for what goes out. That only holds at today's rate, though. If rates move, the present values change, and a deal that was balanced can start making or losing money. That's market risk. The gap-year idea is to save a fixed amount each month and then work out the most you can spend each month later, so that the savings exactly cover the spending.
+Assets are money in and liabilities are money out, and they balance when the NPV is zero. That only holds at today's rate, so if rates move a balanced deal can start making or losing money. That's market risk.
 
 __*Section 4: IRR*__
 
-The IRR (internal rate of return) is the interest rate that makes the NPV zero. If the first cash flow is negative and all the later ones are positive (pay now, get paid later), there is always exactly one IRR. With other sign patterns it can go wrong. If every cash flow is positive the NPV is never zero, so there's no IRR, and if the signs switch back and forth there can be more than one.
-
-$$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
-
+The IRR is the rate that makes the NPV zero, $C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$. If you pay once at the start and only get paid after, there's exactly one IRR. If all cash flows are positive there's none, and if the signs keep switching there can be more than one.
 
 
 ## My example
@@ -50,71 +44,64 @@ $$C_0 + \frac{C_1}{(1+r)^{t_1}} + \dots + \frac{C_n}{(1+r)^{t_n}} = 0$$
 - $\text{NPV}_+$, $\text{NPV}_-$: the present values of the money coming in (assets) and going out (liabilities)
 - IRR: the rate that makes the NPV equal to zero
 
-Fake scenario 1: 
-
-A guy who makes his living flipping faulty printing press machines is offered one for £5,000. It pays him £150 at the end of every month for 3 years, and then I can sell it for £1,000. Interest is 5% a year.
-
-**Should he buy it?** To decide, I'll find what each payment is worth today, add them up, check what happens if rates move, and work out the return I'd actually be getting.
-
+A guy who flips old printing press machines is offered one for £5,000. It pays him £150 at the end of every month for 3 years, then he can sell it for £1,000. Interest is 5% a year.
+ 
+**Should he buy it?**
+ 
 __*Present value and discount factors*__
 **Values:** $C = 1000$, $t = 3$ years, $r = 0.05$
-
-The present value of the £1,000 resale depends on how the 5% is quoted:
+ 
+What the £1,000 resale is worth today depends on how the 5% is compounded:
 - Annual: $1000(1.05)^{-3}$ = £863.84
 - Continuous: $1000e^{-0.15}$ = £860.71
 - Monthly: $1000\left(1 + \frac{0.05}{12}\right)^{-36}$ = £860.98
-
-Each way, £1,000 in 3 years is only worth about £860 today. From here on I use monthly compounding.
-
+ 
+So it's only worth about £860 today either way. I'll use monthly from here.
+ 
 __*NPV, perpetuities and geometric sums*__
 **Values:** $C = 150$ for months $1$ to $36$, $\beta = \frac{1}{1 + 0.05/12}$, resale = 1000 at month 36, price = 5000
-
-Using the geometric sum, the 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
-Adding the resale gives $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83.
-So $\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive, so the machine is worth buying.
-
-Say the seller instead offered £200 a year forever. At 5%, that's worth $\frac{200}{0.05}$ = £4,000, which is less than the £5,000 asking price.
-
+ 
+The 36 payments are worth $150 \cdot \frac{\beta - \beta^{37}}{1 - \beta}$ = £5,004.86 today.
+Add the resale: $\text{NPV}_+$ = £5,004.86 + £860.98 = £5,865.83
+$\text{NPV} = 5865.83 - 5000$ = £865.83, which is positive so it's worth buying
+ 
+If the seller offered £200 a year forever instead, that's $\frac{200}{0.05}$ = £4,000, less than the £5,000 price.
+ 
 __*Balancing assets and liabilities and market risk*__
 **Values:** $\text{NPV}_+$ = 5865.83, rates move to $r = 0.04$ or $r = 0.06$
-
-A balanced price would be £5,865.83, because then $\text{NPV}_+ = \text{NPV}_-$ and $\text{NPV} = 0$.
-Say I paid exactly that, and then rates moved:
-- Rates rise to 6%: NPV = −£99.53, so I lose
-- Rates fall to 4%: NPV = +£101.88, so I gain
-
-My income is fixed, so when rates rise it's worth less in today's money. The deal was balanced, but it still carries market risk.
-
+ 
+Paying £5,865.83 would make it balanced, with $\text{NPV} = 0$. If he paid that and rates then moved:
+- Rates go up to 6%: NPV = −£99.53, he loses
+- Rates go down to 4%: NPV = +£101.88, he gains
+ 
+The £150 a month is fixed, so it's worth less today when rates go up. Balanced doesn't mean no risk.
+ 
 __*IRR*__
-
 **Values:** $C_0 = -5000$, $C_1, \dots, C_{36} = 150$, plus 1000 at month 36
-
-Solve $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ for the monthly rate.
-This gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year as an effective rate.
-
-There's one negative cash flow at the start and only positive ones after it, so this IRR is guaranteed to be the only one. If I had to pay to get the machine taken away at the end, the signs would switch twice, and there could be two IRRs or none.
-
-**Overall**, He should buy it. The NPV is positive, and the IRR of 15.6% is well above the 5% rate. The main risk is rates rising, which would make my fixed £150 a month worth less.
-
+ 
+Solving $-5000 + \sum_{k=1}^{36} 150\beta^k + 1000\beta^{36} = 0$ gives a monthly IRR of 1.215%, which is $(1.01215)^{12} - 1 = 15.6\%$ a year.
+ 
+He pays once at the start and only gets paid after, so this is the only IRR. If he had to pay to get rid of the machine at the end, the signs would switch twice and there could be two IRRs or none.
+ 
+**Overall**, he should buy it. The NPV is positive and 15.6% is well above 5%. The main risk is rates going up, which makes the fixed £150 a month worth less.
+ 
+## Solved exercises
+ 
 ### Exercise 1.4 (from Exercise Sheet 2)
-*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is  (a) in one year, 
-    (b) today, 
-    (c) in 10 years.
-*
+*Question: A perpetuity pays £2,500 every year at an effective rate of 4%. Find its present value if the first payment is (a) in one year, (b) today, (c) in 10 years.*
+ 
 **Values:** $C = 2500$, $r = 0.04$
-
-(a) $\frac{C}{r} = \frac{2500}{0.04}$ = £62,500
-
-(b) This is the same as (a) plus one extra payment today, which doesn't need discounting: £62,500 + £2,500 = £65,000
-
-(c) From year 9, this looks just like part (a), so it's worth £62,500 at year 9. Discounting that back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
-
-The later the payments start, the less the perpetuity is worth today.
-
+ 
+(a) $\frac{2500}{0.04}$ = £62,500
+ 
+(b) Same as (a) plus a payment today that doesn't need discounting: £62,500 + £2,500 = £65,000
+ 
+(c) At year 9 this looks like part (a), so it's worth £62,500 then. Discounting back 9 years: $\frac{62500}{1.04^9}$ = £43,911.67
+ 
 ### Exercise 1.5 (from Exercise Sheet 2)
-*Question:* What is the present value of a perpetuity if interest rates are zero or negative?
-
-$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$, then $\beta \ge 1$, so the payments never shrink when I discount them, and the sum goes to infinity. That means the perpetuity has no finite value. The $\frac{C}{r}$ formula only works when $r > 0$: at $r = 0$ it divides by zero, and at $r < 0$ it gives a negative value, which makes no sense for a stream of positive payments..
+*Question: What is the present value of a perpetuity if interest rates are zero or negative?*
+ 
+$\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \le 0$ then $\beta \ge 1$, so the payments don't shrink and the sum goes to infinity. There's no finite value. $\frac{C}{r}$ only works for $r > 0$, at $r = 0$ it divides by zero and for $r < 0$ it gives a negative answer, which can't be right for positive payments.
 
 ## Spreadsheet
 
