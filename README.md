@@ -19,6 +19,6 @@ module MTH6154 Financial Mathematics I.
 
 -AI was used for correcting Latex formatting on certain areas where errors were initially made
 
--AI was also used for correcting excel formulas on the accompanying spreadhseets
+-Claude was also used for correcting excel formulas on the accompanying spreadsheets
 
--Checking my calculations for mistakes
+-Checking my calculations for mistakes, making sure that the answers for the questions I attempted from the exercise sheets were correct
