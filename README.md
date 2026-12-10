@@ -17,5 +17,5 @@ module MTH6154 Financial Mathematics I.
 
 ## AI use
 
-Write here what, if anything, you used AI tools for (e.g. "asked Copilot why
-my `NORM.S.DIST` formula gave an error"). Write "None" otherwise.
+AI was used for correcting Latex formatting on certain areas where errors were initially made
+AI was also used for correcting excel formulas on the accompanying spreadhseets
