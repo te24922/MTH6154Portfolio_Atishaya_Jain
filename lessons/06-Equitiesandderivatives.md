@@ -102,5 +102,5 @@ $-10r = \ln\left(\frac{14}{30}\right) = -0.7621$, so $r = 7.62\%$
 ## Spreadsheet
 
 
-[06-EquitiesandDerivatives.xlsx](../spreadsheets/06-EquitiesandDerivatives.xlsx): what it
-does, which cells to change and what to look at. 
+[06-EquitiesandDerivatives.xlsx](../spreadsheets/06-EquitiesandDerivatives.xlsx):
+Uses Exercise 6 from Sheet 6, holding 5 puts and 10 calls with strike £50. Change the strike and the number of puts and calls in B6:B8. Rows 11–21 show the payoff of the puts, the calls and the total for share prices from £0 to £100. The total is zero at £50 and goes up on both sides, faster above the strike because there are more calls than puts. It's the payoff at expiry only, so the premiums aren't taken off.
