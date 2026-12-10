@@ -126,5 +126,6 @@ Write down
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx):
+Uses Exercise 1 from Sheet 1. Change the principal, nominal rate, years, inflation and target in B6:B10. Rows 13–16 show the balance, effective rate, real rate and years to reach the target for annual, semi-annual, monthly and continuous compounding, and rows 21–27 show the balance every half year. The thing to look at is how close the four rows are: compounding more often helps but levels off quickly, and with 2% inflation the 3% rate is only about 1% in real terms.
+ 
