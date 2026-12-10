@@ -105,5 +105,6 @@ $\text{PV} = \sum_{i=1}^{\infty} C\beta^i$ with $\beta = \frac{1}{1+r}$. If $r \
 
 ## Spreadsheet
 
-[02-PresentValue.xlsx](../spreadsheets/02-PresentValue.xlsx): what it
-does, which cells to change and what to look at.
+[02-PresentValue.xlsx](../spreadsheets/02-PresentValue.xlsx): 
+Uses Exercise 3 from Sheet 2, a £12,000 loan at 6% compounded monthly over 36 months. Change the loan, rate and number of months in B6:B8. B12 gives the monthly instalment (£365.06) from the geometric sum, and the table from row 20 splits each payment into interest and capital and shows the balance going down to zero. The NPV for the bank (B16) is £0 and the IRR (B17) is 6%, so the loan is balanced at its own rate. The table only goes to 60 months.
+ 
